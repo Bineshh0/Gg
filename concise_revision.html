@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 — Quick Revision | Classical Ciphers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#d4d4d4;line-height:1.7;padding:20px}.c{max-width:850px;margin:0 auto}h1{font-size:1.5rem;color:#f59e0b;text-align:center;margin-bottom:20px}h2{color:#fbbf24;font-size:1rem;margin:18px 0 8px;padding:6px 12px;background:#f59e0b10;border-left:3px solid #f59e0b;border-radius:0 6px 6px 0}ul{padding-left:18px;margin-bottom:10px;font-size:.88rem}li{margin-bottom:4px}b{color:#fde68a}.box{background:#12121a;border:1px solid #1e1e30;border-radius:8px;padding:12px;margin:8px 0;font-size:.85rem}code{font-family:monospace;color:#dda0dd;background:#1a1020;padding:2px 6px;border-radius:4px;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>⚡ Unit 1: Quick Revision — Introduction & Classical Ciphers</h1>
+
+<h2>Security Concepts</h2>
+<ul>
+<li><b>CIA Triad</b>: Confidentiality (secrecy), Integrity (no tampering), Availability (accessible when needed)</li>
+<li><b>Cryptography</b> = science of secret writing | <b>Cryptanalysis</b> = science of breaking ciphers</li>
+<li><b>Cryptosystem</b> = (Plaintext, Ciphertext, Key, Encryption algo, Decryption algo)</li>
+<li><b>Security Attacks</b>: Passive (eavesdropping) vs Active (modification, replay, DoS)</li>
+</ul>
+
+<h2>Security Services & Mechanisms</h2>
+<div class="box">
+<b>Services:</b> Confidentiality, Authentication, Integrity, Non-repudiation, Access Control, Availability<br>
+<b>Mechanisms:</b> Encryption, Digital Signature, Access Control, Data Integrity, Authentication Exchange, Traffic Padding
+</div>
+
+<h2>Substitution Ciphers ⭐</h2>
+<ul>
+<li><b>Caesar Cipher</b>: shift each letter by fixed key k. E(x) = (x + k) mod 26 | D(x) = (x − k) mod 26</li>
+<li><b>Monoalphabetic</b>: arbitrary substitution mapping (each letter → unique substitute). Key = 26! permutations. Vulnerable to <b>frequency analysis</b></li>
+<li><b>Playfair Cipher</b>: digram substitution using 5×5 key matrix. Rules: same row→shift right, same col→shift down, rectangle→swap corners</li>
+<li><b>Hill Cipher</b>: matrix multiplication. C = K × P mod 26. Decrypt: P = K⁻¹ × C mod 26. Key = invertible matrix</li>
+<li><b>Polyalphabetic (Vigenère)</b>: multiple Caesar ciphers using keyword. Cᵢ = (Pᵢ + Kᵢ) mod 26</li>
+<li><b>One-Time Pad (Vernam)</b>: random key = length of message. <b>Theoretically unbreakable</b> if key truly random, used once, kept secret</li>
+</ul>
+
+<h2>Transposition Ciphers</h2>
+<ul>
+<li><b>Rail Fence</b>: write plaintext diagonally in rows, read off row by row</li>
+<li>Does NOT substitute letters — just <b>rearranges</b> their positions</li>
+</ul>
+
+<h2>Modern Cipher Classification ⭐</h2>
+<div class="box">
+<b>Block Cipher:</b> encrypts fixed-size blocks (64/128 bits) — DES, AES<br>
+<b>Stream Cipher:</b> encrypts one bit/byte at a time — RC4, Vernam<br><br>
+<b>Symmetric:</b> same key for encrypt & decrypt — DES, AES, IDEA<br>
+<b>Asymmetric:</b> different keys (public + private) — RSA, ElGamal, Diffie-Hellman
+</div>
+
+<h2>Key Differences</h2>
+<div class="box">
+<b>Substitution vs Transposition:</b> replaces letters vs rearranges positions<br>
+<b>Block vs Stream:</b> fixed blocks vs continuous bits<br>
+<b>Symmetric vs Asymmetric:</b> 1 shared key vs 2 keys (public/private)<br>
+<b>Confusion vs Diffusion:</b> complex key-ciphertext relation vs spread plaintext stats
+</div>
+</div>
+</body>
+</html>

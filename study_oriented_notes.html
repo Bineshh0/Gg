@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 — Classical Ciphers | Study-Oriented Notes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a0a12 0%,#0d0d1a 50%,#0a0a12 100%);color:#d4d4d4;line-height:1.85;padding:20px}
+.container{max-width:920px;margin:0 auto}
+.hero{text-align:center;padding:40px 20px 30px;background:linear-gradient(135deg,#1a150a 0%,#1a1a0a 100%);border-radius:16px;margin-bottom:30px;border:1px solid #f59e0b20}
+.hero h1{font-size:1.9rem;background:linear-gradient(135deg,#f59e0b,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.hero .badge{display:inline-block;background:linear-gradient(135deg,#d97706,#b45309);color:#fff;padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:600;margin-top:8px}
+.sub{text-align:center;color:#666;font-size:.82rem}
+h2{color:#f59e0b;font-size:1.2rem;margin:30px 0 14px;padding:12px 18px;background:linear-gradient(90deg,#f59e0b10,transparent);border-left:4px solid #f59e0b;border-radius:0 10px 10px 0}
+h3{color:#fbbf24;font-size:1.02rem;margin:18px 0 10px}
+p{margin-bottom:10px;font-size:.91rem}
+ul,ol{padding-left:22px;margin-bottom:12px;font-size:.91rem}
+li{margin-bottom:6px}
+.mnemonic{background:linear-gradient(135deg,#1a150a,#1a1008);border:1px solid #d9770640;border-radius:12px;padding:16px 20px;margin:14px 0;position:relative}
+.mnemonic::before{content:'🧠';position:absolute;top:-10px;left:14px;font-size:1.2rem;background:#0a0a12;padding:0 6px}
+.mnemonic strong{color:#fbbf24}
+.mnemonic .label{color:#f59e0b;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.exam-tip{background:linear-gradient(135deg,#1a0a0a,#1a0a15);border:1px solid #ef444440;border-radius:12px;padding:14px 18px;margin:14px 0;position:relative}
+.exam-tip::before{content:'🎯';position:absolute;top:-10px;left:14px;font-size:1.2rem;background:#0a0a12;padding:0 6px}
+.exam-tip strong{color:#f87171}
+.exam-tip .label{color:#ef4444;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.real-world{background:linear-gradient(135deg,#0a1a15,#0a1a1a);border:1px solid #10b98140;border-radius:12px;padding:14px 18px;margin:14px 0;position:relative}
+.real-world::before{content:'🌍';position:absolute;top:-10px;left:14px;font-size:1.2rem;background:#0a0a12;padding:0 6px}
+.real-world strong{color:#34d399}
+.real-world .label{color:#10b981;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}
+th,td{padding:10px;border:1px solid #1e1e30;text-align:left}
+th{background:#1a1508;color:#fbbf24;font-weight:600}
+tr:nth-child(even){background:#0e0e18}
+.marks{display:inline-block;background:#d9770630;color:#fbbf24;padding:2px 10px;border-radius:12px;font-size:.72rem;font-weight:600;margin-left:8px}
+pre{background:#0f0f1a;border:1px solid #1e1e30;border-radius:8px;padding:14px;margin:10px 0;font-size:.84rem;color:#fde68a;overflow-x:auto;font-family:monospace}
+code{background:#1a1a2e;padding:2px 6px;border-radius:4px;font-size:.85rem;color:#fbbf24}
+.quick-recall{background:linear-gradient(135deg,#0a0f1a,#0a1020);border:1px solid #3b82f640;border-radius:12px;padding:16px 20px;margin:14px 0}
+.quick-recall .label{color:#60a5fa;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.quick-recall strong{color:#93c5fd}
+.compare-box{background:#0e0e1a;border:1px solid #1e1e30;border-radius:12px;padding:16px;margin:14px 0}
+.compare-box h4{color:#fbbf24;margin-bottom:10px;font-size:.95rem}
+footer{text-align:center;padding:30px;color:#444;font-size:.78rem;margin-top:30px;border-top:1px solid #1e1e30}
+
+.nav-menu { display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; background: #12121a; padding: 12px; border-radius: 8px; border: 1px solid #1e1e30; flex-wrap: wrap; }
+.nav-menu a { color: #67e8f9; text-decoration: none; font-size: 0.9rem; padding: 6px 12px; border-radius: 4px; background: #0a0a0f; border: 1px solid #22d3ee40; transition: all 0.2s; }
+.nav-menu a:hover { background: #22d3ee20; color: #fff; }
+.nav-menu a.active { background: #22d3ee; color: #0a0a0f; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="nav-menu">
+    <a href="detailed_notes.html">Detailed Notes</a>
+    <a href="study_oriented_notes.html" class="active">Study Oriented Notes</a>
+    <a href="concise_revision.html">Concise Revision</a>
+    <a href="important_questions.html">Important Questions</a>
+</div>
+<div class="hero">
+<h1>🔐 Unit 1: Introduction & Classical Ciphers</h1>
+<p class="sub">Study-Oriented Notes — Score Maximum Marks</p>
+<span class="badge">⚡ 7 HOURS • FOUNDATION • CIPHER TECHNIQUES</span>
+</div>
+
+<h2>1.1 CIA Triad ⭐ <span class="marks">3-5 marks</span></h2>
+
+<div class="mnemonic">
+<span class="label">Mnemonic — CIA</span>
+<strong>C</strong>onfidentiality = <strong>C</strong>an't see (secrecy)<br>
+<strong>I</strong>ntegrity = <strong>I</strong>sn't changed (no tampering)<br>
+<strong>A</strong>vailability = <strong>A</strong>lways accessible (uptime)<br>
+Think: <em>"CIA protects your data like the CIA protects a country"</em>
+</div>
+
+<h2>1.2 Attacks — Passive vs Active <span class="marks">3-5 marks</span></h2>
+
+<div class="mnemonic">
+<span class="label">Mnemonic — Active Attacks</span>
+<strong>"M-R-M-D"</strong> → <strong>M</strong>asquerade, <strong>R</strong>eplay, <strong>M</strong>odification, <strong>D</strong>enial of Service<br>
+Think: <em>"Mr. MD attacks actively"</em>
+</div>
+
+<div class="compare-box">
+<h4>Passive vs Active Attacks</h4>
+<table>
+<tr><th>Passive</th><th>Active</th></tr>
+<tr><td>Observes, doesn't modify</td><td>Modifies data or creates false data</td></tr>
+<tr><td>Hard to detect</td><td>Easier to detect</td></tr>
+<tr><td>Prevention focus (encryption)</td><td>Detection + recovery focus</td></tr>
+<tr><td>Eavesdropping, traffic analysis</td><td>Masquerade, replay, modification, DoS</td></tr>
+</table>
+</div>
+
+<h2>1.3 Classical Ciphers — The Exam Core ⭐⭐⭐</h2>
+
+<h3>Caesar Cipher <span class="marks">2-3 marks</span></h3>
+<pre>E(x) = (x + k) mod 26
+D(x) = (x − k) mod 26
+
+Example: k=3, Plaintext = "CAT"
+C=2 → (2+3)mod26 = 5 → F
+A=0 → (0+3)mod26 = 3 → D
+T=19 → (19+3)mod26 = 22 → W
+Ciphertext = "FDW"</pre>
+
+<h3>Hill Cipher ⭐⭐⭐ <span class="marks">5 marks</span></h3>
+
+<div class="exam-tip">
+<span class="label">Model Q6 — 5 marks</span>
+<strong>"Decrypt 'CMAL' using Hill cipher with key [[11,8],[11,7]]."</strong> You must compute the matrix inverse mod 26!
+</div>
+
+<pre>Step 1: Find determinant
+det = (11×7)−(8×11) = 77−88 = −11 ≡ 15 mod 26
+
+Step 2: Find multiplicative inverse of 15 mod 26
+15 × 7 = 105 ≡ 1 mod 26 → inverse = 7
+
+Step 3: Compute adjugate matrix
+adj = [[7, −8],[−11, 11]] = [[7, 18],[15, 11]] mod 26
+
+Step 4: K⁻¹ = 7 × [[7,18],[15,11]] mod 26
+      = [[49,126],[105,77]] mod 26
+      = [[23,22],[1,25]] mod 26
+
+Step 5: Decrypt: P = K⁻¹ × C mod 26
+C = "CMAL" → [2,12],[0,11]
+[23,22] × [2]  = [23×2+22×12] = [310] = [24] → Y
+[1,25]   [12]   [1×2+25×12]    [302]   [16] → Q
+... (continue for second pair)</pre>
+
+<div class="mnemonic">
+<span class="label">Mnemonic — Hill Cipher Steps</span>
+<strong>"D-I-A-M"</strong> → <strong>D</strong>eterminant, <strong>I</strong>nverse of det mod 26, <strong>A</strong>djugate matrix, <strong>M</strong>ultiply<br>
+Think: <em>"DIAMOND encryption"</em>
+</div>
+
+<h3>Playfair Cipher <span class="marks">3-5 marks</span></h3>
+
+<div class="mnemonic">
+<span class="label">Mnemonic — Playfair Rules</span>
+<strong>"R-C-B"</strong><br>
+Same <strong>R</strong>ow → shift RIGHT<br>
+Same <strong>C</strong>olumn → shift DOWN (Below)<br>
+<strong>B</strong>ox (rectangle) → swap corners in same row
+</div>
+
+<h3>Vigenère Cipher <span class="marks">3-5 marks</span></h3>
+<pre>Keyword: "KEY", Plaintext: "HELLO"
+K E Y K E  (repeat keyword)
+H E L L O  (plaintext)
+
+Encrypt each: Cᵢ = (Pᵢ + Kᵢ) mod 26
+H(7)+K(10) = 17 → R
+E(4)+E(4) = 8 → I
+L(11)+Y(24) = 35 mod 26 = 9 → J
+L(11)+K(10) = 21 → V
+O(14)+E(4) = 18 → S
+Ciphertext = "RIJVS"</pre>
+
+<h3>One-Time Pad (Vernam) <span class="marks">2-3 marks</span></h3>
+<div class="real-world">
+<span class="label">Exam Key Point</span>
+The One-Time Pad is the ONLY cipher proven to be <strong>theoretically unbreakable</strong> (Shannon's theorem). But it requires a key as long as the message, used only once — impractical for most real-world use.
+</div>
+
+<h2>1.4 Symmetric vs Asymmetric ⭐ <span class="marks">3-5 marks</span></h2>
+
+<div class="mnemonic">
+<span class="label">Remember</span>
+<strong>Symmetric</strong> = <strong>S</strong>ame key = <strong>S</strong>peed (fast)<br>
+<strong>Asymmetric</strong> = <strong>A</strong> pair of keys = <strong>A</strong>uthentication + key exchange
+</div>
+
+<div class="quick-recall">
+<span class="label">Last-Minute Quick Recall Card</span>
+<ul>
+<li><strong>CIA</strong>: Confidentiality, Integrity, Availability</li>
+<li><strong>Passive attacks</strong>: eavesdropping, traffic analysis (observe only)</li>
+<li><strong>Active attacks</strong>: masquerade, replay, modification, DoS</li>
+<li><strong>Caesar</strong>: C=(P+K)mod26 — only 25 keys (brute-forceable)</li>
+<li><strong>Monoalphabetic</strong>: 26! keys — broken by frequency analysis</li>
+<li><strong>Playfair</strong>: digrams, 5×5 matrix — Row→right, Col→down, Rect→swap</li>
+<li><strong>Hill</strong>: C=KP mod26, P=K⁻¹C mod26 — need matrix inverse</li>
+<li><strong>Vigenère</strong>: polyalphabetic, keyword-based shifts</li>
+<li><strong>One-Time Pad</strong>: unbreakable if key=random, length=msg, used once</li>
+<li><strong>Rail Fence</strong>: transposition, zigzag pattern</li>
+<li><strong>Confusion</strong>: complex key-cipher relation | <strong>Diffusion</strong>: spread plaintext stats</li>
+<li><strong>Block cipher</strong>: fixed blocks | <strong>Stream cipher</strong>: bit by bit</li>
+<li><strong>Symmetric</strong>: same key, fast | <strong>Asymmetric</strong>: key pair, slow</li>
+</ul>
+</div>
+
+<footer>
+Unit 1 Study-Oriented Notes — Cryptography (CSC 316)<br>
+Enhanced with mnemonics, worked examples & exam strategies
+</footer>
+</div>
+</body>
+</html>

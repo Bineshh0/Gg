@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 — Introduction & Classical Ciphers | Detailed Notes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#d4d4d4;line-height:1.8;padding:20px}
+.container{max-width:900px;margin:0 auto}
+h1{font-size:1.8rem;background:linear-gradient(135deg,#f59e0b,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;text-align:center}
+.sub{text-align:center;color:#666;font-size:.85rem;margin-bottom:30px}
+h2{color:#f59e0b;font-size:1.25rem;margin:28px 0 12px;padding:10px 16px;background:#f59e0b10;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0}
+h3{color:#fbbf24;font-size:1.05rem;margin:20px 0 8px}
+h4{color:#fde68a;font-size:.95rem;margin:14px 0 6px}
+p{margin-bottom:10px;font-size:.92rem}
+ul,ol{padding-left:22px;margin-bottom:12px;font-size:.92rem}
+li{margin-bottom:6px}
+.def{background:#12121a;border:1px solid #1e1e30;border-radius:10px;padding:14px 18px;margin:12px 0;font-size:.9rem}
+.def strong{color:#fbbf24}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}
+th,td{padding:10px;border:1px solid #1e1e30;text-align:left}
+th{background:#1a1508;color:#fbbf24;font-weight:600}
+tr:nth-child(even){background:#0e0e18}
+.warn{background:#1a1a0a;border:1px solid #ffd93d40;border-radius:8px;padding:12px;margin:10px 0;font-size:.85rem}
+.warn strong{color:#ffd93d}
+.note{background:#0a1a0a;border:1px solid #6bcb7740;border-radius:8px;padding:12px;margin:10px 0;font-size:.85rem}
+.note strong{color:#6bcb77}
+pre{background:#0f0f1a;border:1px solid #1e1e30;border-radius:8px;padding:14px;margin:10px 0;font-size:.84rem;color:#fde68a;overflow-x:auto;font-family:monospace}
+code{background:#1a1a2e;padding:2px 6px;border-radius:4px;font-size:.85rem;color:#fbbf24}
+.diagram{background:#0f0f1a;border:1px solid #4d96ff40;border-radius:10px;padding:16px;margin:14px 0;text-align:center;font-size:.85rem;color:#88aaff;font-family:monospace}
+
+.nav-menu { display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; background: #12121a; padding: 12px; border-radius: 8px; border: 1px solid #1e1e30; flex-wrap: wrap; }
+.nav-menu a { color: #67e8f9; text-decoration: none; font-size: 0.9rem; padding: 6px 12px; border-radius: 4px; background: #0a0a0f; border: 1px solid #22d3ee40; transition: all 0.2s; }
+.nav-menu a:hover { background: #22d3ee20; color: #fff; }
+.nav-menu a.active { background: #22d3ee; color: #0a0a0f; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="nav-menu">
+    <a href="detailed_notes.html" class="active">Detailed Notes</a>
+    <a href="study_oriented_notes.html">Study Oriented Notes</a>
+    <a href="concise_revision.html">Concise Revision</a>
+    <a href="important_questions.html">Important Questions</a>
+</div>
+<h1>📘 Unit 1: Introduction & Classical Ciphers</h1>
+<p class="sub">Detailed Notes — CSC 316 Cryptography | 7 Teaching Hours</p>
+
+<h2>1.1 Security Concepts</h2>
+
+<h3>Computer Security</h3>
+<div class="def">
+<strong>Computer Security</strong> = protection afforded to an automated information system to preserve <strong>confidentiality, integrity, and availability</strong> of system resources (hardware, software, data, communication).
+</div>
+
+<h3>Information Security</h3>
+<ul>
+<li>Protection of information and information systems from unauthorized access, use, disclosure, disruption, modification, or destruction</li>
+<li>Broader than computer security — covers all forms of information (digital + physical)</li>
+</ul>
+
+<h3>Network Security</h3>
+<ul>
+<li>Protection of networks and their services from unauthorized access, modification, destruction</li>
+<li>Involves protocols like SSL/TLS, IPSec, firewalls</li>
+</ul>
+
+<h3>CIA Triad ⭐</h3>
+<table>
+<tr><th>Property</th><th>Definition</th><th>Threat Example</th></tr>
+<tr><td><strong>Confidentiality</strong></td><td>Info accessible only to authorized parties</td><td>Eavesdropping, data theft</td></tr>
+<tr><td><strong>Integrity</strong></td><td>Info not altered by unauthorized parties</td><td>Tampering, man-in-the-middle</td></tr>
+<tr><td><strong>Availability</strong></td><td>Info/systems accessible when needed</td><td>DoS attack, hardware failure</td></tr>
+</table>
+
+<h3>Additional Security Goals</h3>
+<ul>
+<li><strong>Authentication</strong> — verifying identity of a party</li>
+<li><strong>Non-repudiation</strong> — sender cannot deny sending a message</li>
+<li><strong>Access Control</strong> — restricting resource access to authorized users</li>
+</ul>
+
+<h3>Cryptography, Cryptosystem, Cryptanalysis</h3>
+<div class="def">
+<strong>Cryptography</strong> = science of transforming data to make it unintelligible to unauthorized parties.<br>
+<strong>Cryptanalysis</strong> = science of breaking/analyzing cryptographic systems.<br>
+<strong>Cryptology</strong> = cryptography + cryptanalysis combined.
+</div>
+
+<div class="def">
+<strong>Cryptosystem</strong> consists of 5 components:<br>
+1. <strong>Plaintext (P)</strong> — original readable message<br>
+2. <strong>Ciphertext (C)</strong> — encrypted unreadable message<br>
+3. <strong>Key (K)</strong> — parameter for encryption/decryption<br>
+4. <strong>Encryption Algorithm (E)</strong> — transforms P → C using K<br>
+5. <strong>Decryption Algorithm (D)</strong> — transforms C → P using K
+</div>
+
+<h3>Security Threats and Attacks</h3>
+<h4>Passive Attacks</h4>
+<ul>
+<li>Eavesdropping/monitoring transmissions — attacker <strong>observes</strong> but doesn't modify</li>
+<li><strong>Release of message contents</strong> — reading transmitted data</li>
+<li><strong>Traffic analysis</strong> — analyzing communication patterns (who talks to whom, frequency)</li>
+<li>Hard to detect (no data alteration), prevented by encryption</li>
+</ul>
+
+<h4>Active Attacks</h4>
+<ul>
+<li>Attacker <strong>modifies</strong> data stream or creates false streams</li>
+<li><strong>Masquerade</strong> — pretending to be another entity</li>
+<li><strong>Replay</strong> — capturing and retransmitting data units</li>
+<li><strong>Modification of messages</strong> — altering content of messages</li>
+<li><strong>Denial of Service (DoS)</strong> — preventing normal use of resources</li>
+<li>Hard to prevent completely, easier to detect than passive attacks</li>
+</ul>
+
+<h3>Security Services (X.800)</h3>
+<ol>
+<li><strong>Confidentiality</strong> — protecting data from unauthorized disclosure</li>
+<li><strong>Authentication</strong> — assurance that communicating entity is the one claimed</li>
+<li><strong>Integrity</strong> — assurance that data received is exactly as sent</li>
+<li><strong>Non-repudiation</strong> — protection against denial by sender/receiver</li>
+<li><strong>Access Control</strong> — prevention of unauthorized use of resources</li>
+<li><strong>Availability</strong> — system accessible and usable on demand</li>
+</ol>
+
+<h3>Security Mechanisms</h3>
+<ul>
+<li><strong>Encryption</strong> — converting plaintext to ciphertext</li>
+<li><strong>Digital Signature</strong> — data appended to verify source and integrity</li>
+<li><strong>Access Control</strong> — mechanisms to enforce access rights</li>
+<li><strong>Data Integrity</strong> — mechanisms to ensure data not altered</li>
+<li><strong>Authentication Exchange</strong> — mechanism to ensure identity</li>
+<li><strong>Traffic Padding</strong> — insertion of bits to frustrate traffic analysis</li>
+<li><strong>Routing Control</strong> — selecting secure routes for data</li>
+<li><strong>Notarization</strong> — use of trusted third party</li>
+</ul>
+
+<h2>1.2 Classical Cryptosystems</h2>
+
+<h3>Substitution Techniques</h3>
+
+<h4>1. Caesar Cipher</h4>
+<div class="def">
+Shifts each letter by a fixed number of positions in the alphabet.<br>
+<strong>Encryption:</strong> C = (P + K) mod 26<br>
+<strong>Decryption:</strong> P = (C − K) mod 26<br>
+Key space: only 25 possible keys → easily broken by brute force.
+</div>
+<pre>Key = 3: A→D, B→E, C→F, ... X→A, Y→B, Z→C
+Plaintext:  HELLO
+Ciphertext: KHOOR</pre>
+
+<h4>2. Monoalphabetic Cipher</h4>
+<ul>
+<li>Each letter maps to a unique substitute letter (arbitrary permutation)</li>
+<li>Key = permutation of 26 letters → key space = 26! ≈ 4 × 10²⁶</li>
+<li>Despite huge key space, <strong>vulnerable to frequency analysis</strong></li>
+<li>In English: E is most common (12.7%), then T, A, O, I, N, S...</li>
+</ul>
+
+<h4>3. Playfair Cipher ⭐</h4>
+<ul>
+<li>Encrypts <strong>digrams</strong> (pairs of letters) using a 5×5 key matrix</li>
+<li>I and J share same cell; key fills matrix first, then remaining letters</li>
+<li><strong>Rules:</strong>
+<ul>
+<li>Same row → replace each with letter to its RIGHT (wrap around)</li>
+<li>Same column → replace each with letter BELOW (wrap around)</li>
+<li>Rectangle → replace with letter in same row but other corner</li>
+<li>Repeated letters in pair → insert filler 'X' (e.g., LL → LX, L...)</li>
+</ul>
+</li>
+</ul>
+
+<h4>4. Hill Cipher ⭐</h4>
+<div class="def">
+Uses matrix multiplication for encryption. Works on blocks of n letters.<br>
+<strong>Encryption:</strong> C = K × P mod 26 (K = n×n key matrix)<br>
+<strong>Decryption:</strong> P = K⁻¹ × C mod 26 (K⁻¹ = inverse matrix mod 26)<br>
+Key matrix must be <strong>invertible</strong> mod 26 (det(K) must be coprime with 26).
+</div>
+
+<div class="warn">
+<strong>⚠️ Model Q6:</strong> "Decrypt the message 'CMAL' using Hill cipher with key matrix [[11,8],[11,7]]." — You must know matrix inverse mod 26!
+</div>
+
+<h4>5. Polyalphabetic Cipher (Vigenère)</h4>
+<ul>
+<li>Uses a <strong>keyword</strong> to shift letters — different shift for each position</li>
+<li>Cᵢ = (Pᵢ + Kᵢ) mod 26 | Pᵢ = (Cᵢ − Kᵢ) mod 26</li>
+<li>Keyword repeated to match plaintext length</li>
+<li>Better than monoalphabetic — defeats simple frequency analysis</li>
+<li>Broken using <strong>Kasiski test</strong> (find keyword length) then frequency analysis on each group</li>
+</ul>
+
+<h4>6. One-Time Pad (Vernam Cipher)</h4>
+<ul>
+<li>Random key as long as the message, used <strong>only once</strong></li>
+<li><strong>Theoretically unbreakable</strong> (proven by Shannon)</li>
+<li>Conditions: key truly random, key length = message length, key used only once, key kept secret</li>
+<li>Practical limitation: key distribution is difficult</li>
+</ul>
+
+<h3>Transposition Techniques</h3>
+
+<h4>Rail Fence Cipher</h4>
+<ul>
+<li>Write plaintext in diagonal zigzag pattern across multiple rows (rails)</li>
+<li>Read off each row sequentially to form ciphertext</li>
+<li>Does NOT substitute — only <strong>rearranges positions</strong></li>
+</ul>
+<pre>Example: "HELLO WORLD" with 2 rails
+H . L . O . O . L .
+. E . L . W . R . D
+Ciphertext: HLOOL ELWRD</pre>
+
+<h2>1.3 Modern Ciphers</h2>
+
+<h3>Block vs Stream Ciphers</h3>
+<table>
+<tr><th>Block Cipher</th><th>Stream Cipher</th></tr>
+<tr><td>Encrypts fixed-size blocks (64/128 bits)</td><td>Encrypts one bit/byte at a time</td></tr>
+<tr><td>Same plaintext block → same ciphertext (in ECB mode)</td><td>Each bit encrypted differently</td></tr>
+<tr><td>Slower, more complex</td><td>Faster, simpler</td></tr>
+<tr><td>DES, AES, IDEA, Blowfish</td><td>RC4, Vernam, A5/1</td></tr>
+</table>
+
+<h3>Symmetric vs Asymmetric Ciphers ⭐</h3>
+<table>
+<tr><th>Symmetric (Private Key)</th><th>Asymmetric (Public Key)</th></tr>
+<tr><td>Same key for encrypt & decrypt</td><td>Different keys: public + private</td></tr>
+<tr><td>Fast, efficient</td><td>Slow, computationally expensive</td></tr>
+<tr><td>Key distribution problem</td><td>No key distribution problem</td></tr>
+<tr><td>DES, 3DES, AES, IDEA</td><td>RSA, ElGamal, Diffie-Hellman</td></tr>
+<tr><td>Used for bulk data encryption</td><td>Used for key exchange, digital signatures</td></tr>
+</table>
+
+<h3>Confusion and Diffusion (Shannon)</h3>
+<ul>
+<li><strong>Confusion</strong> — makes relationship between ciphertext and key as complex as possible (substitution)</li>
+<li><strong>Diffusion</strong> — spreads statistical structure of plaintext across ciphertext (permutation/transposition)</li>
+</ul>
+
+<div style="text-align:center;padding:30px;color:#444;font-size:.8rem">
+Unit 1 Detailed Notes — Cryptography (CSC 316)<br>
+Source: Stallings - Cryptography and Network Security
+</div>
+</div>
+</body>
+</html>
